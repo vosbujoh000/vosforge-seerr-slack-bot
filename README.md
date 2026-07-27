@@ -1,4 +1,4 @@
-# VosForge Seerr Slack Bot
+﻿# VosForge Seerr Slack Bot
 
 A small Docker service that posts pending Seerr movie and TV requests to Slack with **Approve**, **Decline**, and **Open in Seerr** buttons.
 
@@ -16,16 +16,16 @@ In your existing **Seerr Notifications** Slack app:
 
 1. **Socket Mode**: keep it enabled.
 2. **Interactivity & Shortcuts**: keep Interactivity enabled.
-3. **OAuth & Permissions → Bot Token Scopes**: add `chat:write`.
+3. **OAuth & Permissions â†’ Bot Token Scopes**: add `chat:write`.
 4. **Install App** or **Reinstall to Workspace** after changing scopes.
 5. Copy the **Bot User OAuth Token** beginning with `xoxb-`.
-6. Under **Basic Information → App-Level Tokens**, generate a token with `connections:write`; copy the token beginning with `xapp-`.
+6. Under **Basic Information â†’ App-Level Tokens**, generate a token with `connections:write`; copy the token beginning with `xapp-`.
 7. Invite the app to `#media-requests` from Slack, or ensure the app can post there.
 8. Get the channel ID by opening the channel details and choosing **Copy channel ID**.
 
 ## 2. Get the Seerr API key
 
-In Seerr, open **Settings → General** and copy the API key. The key must belong to an admin-capable Seerr installation because request approval and decline require request-management permission.
+In Seerr, open **Settings â†’ General** and copy the API key. The key must belong to an admin-capable Seerr installation because request approval and decline require request-management permission.
 
 ## 3. Configure the bot
 
@@ -40,7 +40,7 @@ For Docker Desktop on Windows, these defaults normally work:
 
 ```env
 SEERR_URL=http://host.docker.internal:5055
-SEERR_PUBLIC_URL=https://requests.vosforgeprints.com
+SEERR_PUBLIC_URL=https://requests.yourdomain.com
 ```
 
 Generate a webhook secret in PowerShell:
@@ -75,7 +75,7 @@ Invoke-RestMethod http://localhost:8787/health
 
 ## 5. Configure Seerr's webhook
 
-In **Seerr → Settings → Notifications → Webhook**:
+In **Seerr â†’ Settings â†’ Notifications â†’ Webhook**:
 
 - Enable Agent: on
 - Webhook URL:
@@ -137,3 +137,4 @@ Invoke-RestMethod http://localhost:8787/health
 ```
 
 Confirm the Seerr webhook URL uses `host.docker.internal`, not `localhost`.
+
